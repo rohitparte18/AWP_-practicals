@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="studentApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Info</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script>
+    var app = angular.module("studentApp", []);
+    app.controller("stuCtrl", function($scope) {
+      $scope.students = [
+        {name:"ABC", roll:1, subjects:["Maths","DBMS","AWP"]},
+        {name:"XYZ", roll:2, subjects:["CN","OS","AWP"]},
+        {name:"Vishakh", roll:3, subjects:["AI","ML","AWP"]}
+      ];
+    });
+  </script>
+</head>
+<body ng-controller="stuCtrl">
+<h2>Student Information</h2>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Name</th><th>Roll No</th><th>Subjects</th>
+  </tr>
+  <tr ng-repeat="s in students">
+    <td>{{ s.name }}</td>
+    <td>{{ s.roll }}</td>
+    <td>
+      <ul>
+        <li ng-repeat="sub in s.subjects">{{ sub }}</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

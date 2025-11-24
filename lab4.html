@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Example</title>
+</head>
+<body>
+<h2>AJAX - Fetch Data</h2>
+<button onclick="loadData()">Load Data</button>
+<div id="result"></div>
+
+<script>
+function loadData() {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "hello.txt", true);   // data.txt should be in same folder
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      document.getElementById("result").innerHTML = xhr.responseText;
+    }
+  };
+  xhr.send();
+}
+</script>
+</body>
+</html>

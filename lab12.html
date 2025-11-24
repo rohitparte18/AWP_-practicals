@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="exprApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Expressions Demo</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script>
+    var app = angular.module("exprApp", []);
+    app.controller("exprCtrl", function($scope) {
+      $scope.student = {name:"Vishakh", age:20};
+      $scope.marks = [80, 75, 90];
+      $scope.a = 5;
+      $scope.b = 10;
+    });
+  </script>
+</head>
+<body ng-controller="exprCtrl">
+<h2>Expressions Demo</h2>
+
+<p>Student Name: {{ student.name }}</p>
+<p>Student Age: {{ student.age }}</p>
+
+<p>Marks: {{ marks }}</p>
+<p>Total Marks: {{ marks[0] + marks[1] + marks[2] }}</p>
+
+<p>a = {{ a }}, b = {{ b }}</p>
+<p>Sum (a + b) = {{ a + b }}</p>
+</body>
+</html>

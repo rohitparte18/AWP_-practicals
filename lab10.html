@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome Message</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script>
+    var app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.message = "Welcome to AngularJS Practical!";
+    });
+  </script>
+</head>
+<body ng-controller="myCtrl">
+<h2>{{ message }}</h2>
+</body>
+</html>

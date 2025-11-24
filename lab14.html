@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Factorial</title>
+</head>
+<body>
+<h2>Factorial Calculator</h2>
+Enter Number: <input type="number" id="num"><br><br>
+<button onclick="fact()">Find Factorial</button>
+<p id="ans"></p>
+
+<script>
+function fact() {
+  var n = parseInt(document.getElementById("num").value);
+  var f = 1;
+  for (var i = 1; i <= n; i++) {
+    f *= i;
+  }
+  document.getElementById("ans").innerHTML = "Factorial = " + f;
+}
+</script>
+</body>
+</html>
